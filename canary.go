@@ -2,4 +2,4 @@
 package canary
 
 // Who names the version.
-const Who = "v1.1.0"
+const Who = "v2.0.0"
