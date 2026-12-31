@@ -1,3 +1,3 @@
-module github.com/cplieger/move-canary-lib/v2
+module go.escarcelle.dev/move-canary-lib
 
-go 1.27
+go 1.27.5

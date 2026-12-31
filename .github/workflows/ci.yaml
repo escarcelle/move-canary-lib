@@ -1,0 +1,26 @@
+name: CI
+on:
+  pull_request:
+  merge_group:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  ci:
+    uses: escarcelle/ci/.github/workflows/validate.yaml@21e43c5f41c702c656919cee6126714fff8b8c5a # feat/moved
+  look:
+    needs: ci
+    if: ${{ !cancelled() && github.ref_name == 'dev' }}
+    permissions:
+      actions: write
+      contents: write # for the badges
+      issues: write
+      packages: read
+    uses: escarcelle/ci/.github/workflows/look.yaml@21e43c5f41c702c656919cee6126714fff8b8c5a # feat/moved
+    with:
+      checks: ${{ needs.ci.result }}
