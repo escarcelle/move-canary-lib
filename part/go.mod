@@ -1,3 +1,3 @@
-module github.com/cplieger/move-canary-lib/part
+module go.escarcelle.dev/move-canary-part
 
 go 1.27.5
