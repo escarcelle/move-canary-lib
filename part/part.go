@@ -2,4 +2,4 @@
 package part
 
 // Version says which one this is.
-const Version = "v0.3.3"
+const Version = "v0.4.0-dev.2"
